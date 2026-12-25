@@ -1,6 +1,7 @@
 Revision history for Perl extension Contextual-Diag
 
 {{$NEXT}}
+    - Require Perl 5.24, use versions like v1.2.3, and release via GitHub Actions.
 
 0.04 2021-05-13T14:09:56Z
     - feat: add shortcut `CDD` #2
