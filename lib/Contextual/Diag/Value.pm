@@ -1,9 +1,9 @@
 package Contextual::Diag::Value;
-use 5.010;
+use 5.024;
 use strict;
 use warnings;
 
-our $VERSION = "0.04";
+our $VERSION = "v0.40.0";
 
 use Scalar::Util ();
 
