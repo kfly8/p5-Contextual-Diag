@@ -10,7 +10,7 @@ package Local::False {
 }
 
 package Local::Box {
-    sub new { bless [ $_[1] ], 'Local::Box' }
+    sub new { bless [ ref $_[0], $_[1] ], 'Local::Box' }
 }
 
 my $zero = contextual_diag(0);
@@ -26,6 +26,11 @@ is 0 + $undef, 0, 'undef as a number';
 
 my $box = contextual_diag(Local::Box->new(1));
 my $copy = $box->new(2);
-is [ ref $copy, @$copy ], [ 'Local::Box', 2 ], 'new of the wrapped object';
+is [ ref $copy, @$copy ], [ 'Local::Box', 'Local::Box', 2 ], 'new of the wrapped object';
+
+{
+    local $SIG{__WARN__} = sub { $box->can('new') if $_[0] =~ /OBJREF/ && !our $nested++ };
+    is ref $box->new(3), 'Local::Box', 'a warning handler which calls a method';
+}
 
 done_testing;

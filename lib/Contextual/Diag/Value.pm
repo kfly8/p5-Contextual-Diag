@@ -83,6 +83,9 @@ sub AUTOLOAD {
         die "cannot AUTOLOAD in class call"
     }
 
+    # Read the name before the diagnostic: its warning handler may call another method
+    my ($method) = $AUTOLOAD =~ m{ .* :: (.*) }xms ? $1 : $AUTOLOAD;
+
     my $obj = do {
         my $id = Scalar::Util::refaddr $self;
         my $data  = $DATA{$id};
@@ -91,7 +94,6 @@ sub AUTOLOAD {
         $code->($value);
     };
 
-    my ($method) = $AUTOLOAD =~ m{ .* :: (.*) }xms ? $1 : $AUTOLOAD;
     return $obj->$method(@_);
 }
 
