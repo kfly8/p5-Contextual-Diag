@@ -11,6 +11,11 @@ my %DATA;
 my %OVERLOAD;
 
 sub new {
+    # new on a wrapped object is a method of that object
+    if (ref $_[0]) {
+        our $AUTOLOAD = 'new';
+        goto &AUTOLOAD;
+    }
     my ($class, $value, %overload) = @_;
 
     # Use inside-out to prevent infinite recursion
@@ -124,8 +129,8 @@ Constructor for Contextual::Diag::Value:
 
     Contextual::Diag::Value->new($_[0],
         BOOL      => sub { $_[0] },
-        NUM       => sub { $_[0] || 0   },
-        STR       => sub { $_[0] || ""  },
+        NUM       => sub { $_[0] // 0   },
+        STR       => sub { $_[0] // ""  },
         SCALARREF => sub { defined $_[0] ? $_[0] : \"" },
         ARRAYREF  => sub { defined $_[0] ? $_[0] : [] },
         HASHREF   => sub { defined $_[0] ? $_[0] : {} },
