@@ -1,6 +1,8 @@
 Revision history for Perl extension Contextual-Diag
 
 {{$NEXT}}
+    - Keep false values, such as "0", when a wrapped value is used as a string or a number.
+    - Call new of a wrapped object, not the constructor of the wrapper.
     - Require Perl 5.24, use versions like v1.2.3, and release via GitHub Actions.
 
 0.04 2021-05-13T14:09:56Z
